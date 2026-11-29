@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { ImageResponse } from "next/og";
 import { SocialCard } from "./_components/SocialCard";
 import { UserSocialCard, type UserSocialCardProps } from "./_components/UserSocialCard";
@@ -7,9 +8,21 @@ import { UserSocialCard, type UserSocialCardProps } from "./_components/UserSoci
 export const SOCIAL_ALT =
   "ade: own your agent setup. Capture, share, import, plan, and apply one setup across 10 coding agents.";
 
+type AssetsEnv = { ASSETS: { fetch(input: URL): Promise<Response> } };
+
 async function font(name: string): Promise<ArrayBuffer> {
-  const data = await readFile(join(process.cwd(), "assets", "fonts", name));
-  return data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength) as ArrayBuffer;
+  try {
+    const data = await readFile(join(process.cwd(), "public", "fonts", name));
+    return data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength) as ArrayBuffer;
+  } catch {
+    const { env } = await getCloudflareContext({ async: true });
+    const res = await (env as unknown as AssetsEnv).ASSETS.fetch(
+      new URL(`/fonts/${name}`, "https://assets.invalid"),
+    );
+    if (!res.ok)
+      throw new Error(`Font ${name} is missing from the static assets (HTTP ${res.status}).`);
+    return res.arrayBuffer();
+  }
 }
 
 async function fonts() {

@@ -5,7 +5,7 @@ const API_ORIGIN = (process.env.ADE_API_ORIGIN ?? "https://ade-api.chele.bi").re
 const config: NextConfig = {
   agentRules: false,
   outputFileTracingIncludes: {
-    "/\\[handle\\]/og.png": ["./assets/fonts/**/*"],
+    "/\\[handle\\]/og.png": ["./public/fonts/**/*"],
   },
   images: { unoptimized: true },
   poweredByHeader: false,

@@ -10,8 +10,9 @@
     "check": "tsc --noEmit && next build"
   },
   "dependencies": {
+    "@opennextjs/cloudflare": "1.20.19",
     "motion": "14.1.0",
-    "next": "16.4.0",
+    "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0"
   },
@@ -21,7 +22,8 @@
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
     "tailwindcss": "4.3.3",
-    "typescript": "6.0.3"
+    "typescript": "6.0.3",
+    "wrangler": "4.168.0"
   },
   "engines": {
     "node": ">=22"
