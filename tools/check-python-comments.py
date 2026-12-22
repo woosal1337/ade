@@ -1,9 +1,9 @@
 import ast
 import io
 import json
-from pathlib import Path
 import sys
 import tokenize
+from pathlib import Path
 
 
 def check(path):
@@ -16,11 +16,20 @@ def check(path):
     errors = []
     for token in tokenize.generate_tokens(io.StringIO(text).readline):
         if token.type == tokenize.COMMENT:
-            errors.append(str(path) + ":" + str(token.start[0]) + ": Remove the source comment.")
+            errors.append(
+                str(path) + ":" + str(token.start[0]) + ": Remove the source comment."
+            )
     tree = ast.parse(text)
     for node in ast.walk(tree):
-        if isinstance(node, (ast.Module, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and ast.get_docstring(node):
-            errors.append(str(path) + ":" + str(node.body[0].lineno) + ": Move the prose docstring to docs.")
+        if isinstance(
+            node, (ast.Module, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)
+        ) and ast.get_docstring(node):
+            errors.append(
+                str(path)
+                + ":"
+                + str(node.body[0].lineno)
+                + ": Move the prose docstring to docs."
+            )
     return errors
 
 

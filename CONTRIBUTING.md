@@ -10,9 +10,10 @@ Run `npm ci` to install the tools from the lockfile.
 3. Run `python3 tools/quality.py check`. It runs the same gates as CI.
 4. Open a pull request. State the problem, the result, and the checks that passed.
 
-Use imperative commit titles. Keep each commit focused.
+Name the branch with its kind and a slug, such as `fix-lock-message`. The kinds are `feat-`, `fix-`, `docs-`, `chore-`, `refactor-`, and `test-`.
+Use imperative commit titles of at most 72 characters, with a capital first letter and no period. Keep each commit focused.
 Do not reformat untouched code or stage unrelated work.
-Use your own Git name and email for each commit.
+Use your own Git name and email for each commit. Name no AI agent in a commit or a pull request.
 
 ## Code rules
 

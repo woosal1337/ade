@@ -1,5 +1,10 @@
 {
   "name": "ade",
+  "audience": "public",
+  "owner": {
+    "name": "Ege Chelebi",
+    "email": "ege@chele.bi"
+  },
   "board": {
     "key": "TD",
     "org": "Personal",
@@ -11,8 +16,8 @@
   "remote": "git@github.com:woosal1337/ade.git",
   "machines": {
     "macbook": {
-      "repo": "/Users/ege/Documents/GitHub/ade",
-      "work": "/Users/ege/Documents/work/ade"
+      "repo": "~/Documents/GitHub/ade",
+      "work": "~/Documents/work/ade"
     }
   },
   "github": {
@@ -68,7 +73,23 @@
       "name": "npm",
       "version": "11.6.2"
     },
-    "lockfile": "package-lock.json"
+    "lockfile": "package-lock.json",
+    "tools": {
+      "uv": "0.13.1",
+      "gitleaks": "8.30.1",
+      "knip": "6.57.0",
+      "markdownlint-cli2": "0.24.1",
+      "ruff": "0.17.4",
+      "mypy": "2.4.1",
+      "vulture": "2.16"
+    }
+  },
+  "spec": {
+    "tool": "OpenSpec",
+    "package": "@fission-ai/openspec",
+    "version": "2.0.0",
+    "schema": "spec-driven",
+    "agents": ["claude", "codex", "cursor", "pi"]
   },
   "commands": {
     "test": ["npm", "test", "--silent"],
@@ -79,7 +100,33 @@
   "quality": {
     "pre_commit_version": "4.6.2",
     "required": ["build", "site", "typecheck", "server"],
+    "source_comments": {
+      "directives": [],
+      "exclude": []
+    },
+    "commits": {
+      "since": "e2a7c309fc75b8db3736d1886dae1c21e5cde144"
+    },
     "checks": [
+      {
+        "id": "spec",
+        "env": {
+          "DO_NOT_TRACK": "1"
+        },
+        "argv": [
+          "npx",
+          "-y",
+          "@fission-ai/openspec@2.0.0",
+          "validate",
+          "--all",
+          "--strict",
+          "--no-interactive"
+        ]
+      },
+      {
+        "id": "secrets",
+        "argv": ["python3", "tools/check-secrets.py"]
+      },
       {
         "id": "format",
         "argv": ["npm", "run", "--silent", "format:check"]
@@ -91,6 +138,38 @@
       {
         "id": "lint",
         "argv": ["npm", "run", "--silent", "lint"]
+      },
+      {
+        "id": "markdown",
+        "argv": ["npx", "-y", "markdownlint-cli2@0.24.1"]
+      },
+      {
+        "id": "unused",
+        "argv": ["npx", "-y", "knip@6.57.0"]
+      },
+      {
+        "id": "verify",
+        "argv": ["python3", "tools/check-verify.py"]
+      },
+      {
+        "id": "tools-format",
+        "argv": ["uvx", "ruff@0.17.4", "format", "--check", "--isolated", "tools"]
+      },
+      {
+        "id": "tools-lint",
+        "argv": ["uvx", "ruff@0.17.4", "check", "--isolated", "tools"]
+      },
+      {
+        "id": "tools-types",
+        "argv": ["uvx", "mypy@2.4.1", "tools", "--exclude", "/tests/"]
+      },
+      {
+        "id": "tools-unused",
+        "argv": ["uvx", "vulture@2.16", "tools", "--exclude", "*/tests/*", "--min-confidence", "60"]
+      },
+      {
+        "id": "tools-test",
+        "argv": ["python3", "-m", "unittest", "discover", "-s", "tools/tests"]
       },
       {
         "id": "typecheck",
@@ -111,6 +190,10 @@
       {
         "id": "server",
         "argv": ["npm", "--prefix", "server", "run", "--silent", "check"]
+      },
+      {
+        "id": "commits",
+        "argv": ["python3", "tools/check-commits.py"]
       }
     ]
   },
@@ -120,8 +203,9 @@
   },
   "foundation": {
     "template": "ege-repository-foundation",
-    "version": 1,
+    "version": 3,
     "workflow_id": "create-repository",
-    "workflow_version": 2
+    "workflow_version": 2,
+    "source": "woosal1337/foundation"
   }
 }

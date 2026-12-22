@@ -1,0 +1,22 @@
+schema: spec-driven
+
+context: |
+  Read AGENTS.md and PROJECT.json before you write an artifact. AGENTS.md owns the workflow and the quality gates.
+  Each change belongs to a task on the task board. Name the change with a short slug in lowercase. Write no task ID or task status in an artifact.
+
+rules:
+  proposal:
+    - State what is out of scope.
+  design:
+    - Name each lasting decision that needs a record in docs/decisions/.
+  tasks:
+    - Put the test for each behavior before the task that implements it.
+    - End with a verification group - python3 tools/quality.py check, the product checks in docs/quality.md, and a fresh review of the diff.
+
+operations:
+  apply:
+    guidance:
+      - Follow the workflow in AGENTS.md. Work on the task branch, never on main.
+  archive:
+    guidance:
+      - Archive on the task branch, before the pull request merges, so the specs match the code on main.

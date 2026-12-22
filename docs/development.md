@@ -3,7 +3,7 @@
 ## Tools
 
 | Tool | Version |
-|---|---|
+| --- | --- |
 | Node.js | 24 LTS for development and CI (24.21.0 on 2026-10-11). Node.js 22 or later at runtime |
 | npm | 11.6.2, from Node.js 24 |
 | TypeScript | 7.0.2 for type checks and the build |
@@ -17,17 +17,22 @@
 | motion | 14.1.0 for the landing page animations |
 | TypeScript in `site/` | 6.0.3, because Next.js type checks need the TypeScript API |
 | pre-commit | 4.6.2 through `uvx` |
-| uv | 0.12.19 or later |
+| uv | 0.13.1 |
+| gitleaks | 8.30.1 for the secret scan. Install it with `brew install gitleaks` |
+| Python | 3.12 or later for the tools in `tools/` |
+| OpenSpec | 2.0.0 for the specs. Install it with `npm install -g @fission-ai/openspec@2.0.0` |
+| knip, markdownlint-cli2 | 6.57.0 and 0.24.1 through `npx` |
 
 ## First setup
 
 ```bash
 npm ci
 npm ci --prefix site
+npm ci --prefix server
 ```
 
-Install the project dependencies before installing the hooks. The `site` gate needs the landing page dependencies.
-Both hooks belong to this clone. A repository configuration file alone does not install them.
+Install the project dependencies before installing the hooks. The `site` and `server` gates need their dependencies.
+The hooks belong to this clone. A repository configuration file alone does not install them.
 
 ```bash
 python3 tools/quality.py hooks-install
@@ -50,7 +55,7 @@ node src/cli.ts plan --profile <profile-dir> --home <scratch-home>
 npm --prefix site run dev
 ```
 
-`npm --prefix site run build` builds the site. The home page is static. `/dashboard` and `/<name>` need the API: set `ADE_API_ORIGIN` to its URL. Vercel builds the same folder for https://ade.chele.bi on each push to `main`.
+`npm --prefix site run build` builds the site. The home page is static. `/dashboard` and `/<name>` need the API: set `ADE_API_ORIGIN` to its URL. Vercel builds the same folder for <https://ade.chele.bi> on each push to `main`.
 
 ## Run the accounts API
 
@@ -91,7 +96,7 @@ Without the three WorkOS variables, the API runs with the login off.
    ADE_API_ORIGIN=http://127.0.0.1:8790 npm --prefix site run dev -- -p 3197
    ```
 
-3. Open http://localhost:3197/dashboard and log in.
+3. Open <http://localhost:3197/dashboard> and log in.
 4. Upload a profile from the CLI:
 
    ```bash
@@ -123,7 +128,7 @@ ade --version
 ade reads these variables. All are optional.
 
 | Variable | Use |
-|---|---|
+| --- | --- |
 | `ADE_PROFILE` | Default profile directory |
 | `ADE_STATE_DIR` | State directory with `state.json` and the apply records |
 | `ADE_CACHE_DIR` | Cache directory for Git skill sources |

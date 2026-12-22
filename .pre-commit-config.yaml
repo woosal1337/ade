@@ -1,5 +1,5 @@
-minimum_pre_commit_version: '4.6.2'
-default_install_hook_types: [pre-commit, pre-push]
+minimum_pre_commit_version: "4.6.2"
+default_install_hook_types: [pre-commit, pre-push, commit-msg]
 repos:
   - repo: local
     hooks:
@@ -10,9 +10,22 @@ repos:
         pass_filenames: false
         always_run: true
         stages: [pre-commit]
+      - id: commit-message
+        name: Commit message and identity
+        entry: python3 tools/check-commits.py --message
+        language: system
+        always_run: true
+        stages: [commit-msg]
       - id: project-tests
         name: Project tests
         entry: python3 tools/quality.py test
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-push]
+      - id: commit-history
+        name: Commit history
+        entry: python3 tools/check-commits.py
         language: system
         pass_filenames: false
         always_run: true
