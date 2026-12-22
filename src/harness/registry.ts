@@ -136,21 +136,6 @@ export function parseSettingsKey(key: string): SettingsKey {
   return { root, harness: rootOwner(root), file };
 }
 
-export function settingsKeyFor(ctx: Context, file: string): string | undefined {
-  const candidates: { root: RootId; dir: string }[] = [];
-  for (const root of ROOT_IDS) {
-    candidates.push({ root, dir: rootDir(ctx, root) });
-  }
-  candidates.sort((left, right) => right.dir.length - left.dir.length);
-  for (const { root, dir } of candidates) {
-    const relative = path.relative(dir, file);
-    if (relative !== "" && !relative.startsWith("..") && !path.isAbsolute(relative)) {
-      return `${root}:${relative.split(path.sep).join("/")}`;
-    }
-  }
-  return undefined;
-}
-
 export interface HarnessRow extends Detection {
   readonly instructions: string | undefined;
   readonly mcp: string;
