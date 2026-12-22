@@ -13,7 +13,7 @@ A move of a setup needs a plan and an apply on another machine. Most lab machine
 1. The build bundles `src/remote/agent.ts` and its dependencies into one file, `dist/remote-agent.mjs`, with esbuild.
 2. `ade remote` runs `ssh <host> node --input-type=module -`. It sends one script on standard input: a payload line, then the agent bundle.
 3. The payload holds the profile bundle, with the content of Git and link skills. The remote needs no Git and no network.
-4. The agent writes one line that starts with `ADE-REMOTE-RESULT `, then the JSON result. The client ignores other output.
+4. The agent writes one line that starts with `ADE-REMOTE-RESULT` and a space, then the JSON result. The client ignores other output.
 5. Apply on the remote sends the plan fingerprint from the remote plan. A change between the two SSH sessions stops the apply.
 
 ## Alternatives

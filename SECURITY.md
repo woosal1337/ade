@@ -13,7 +13,7 @@ The maintainer replies in the advisory. A fix ships in a new release, and the ad
 ## Supported versions
 
 | Version | Security fixes |
-|---|---|
+| --- | --- |
 | 0.1.x | Yes |
 
 ## Scope

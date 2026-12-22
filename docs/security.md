@@ -5,7 +5,7 @@ ade writes the setup of coding agents on your machine. A setup can start program
 ## Sources and trust
 
 | Source | Example | Trust |
-|---|---|---|
+| --- | --- | --- |
 | Your profile folder | `~/.config/ade`, `./team` | No prompt. ade treats it as your own work |
 | Git source | `acme/agents`, `https://git.example.com/team/agents.git` | A prompt before the first import or apply |
 | Shared file | `~/Downloads/ADE.md`, `bundle.json` | A prompt before the first import or apply |

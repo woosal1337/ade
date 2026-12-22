@@ -31,7 +31,7 @@
 ## Commands
 
 | Command | Use |
-|---|---|
+| --- | --- |
 | `plan`, `apply`, `status`, `doctor` | Send the profile and run the command on the remote home |
 | `revert [id]`, `history` | Use the apply records on the remote |
 | `harnesses` | List the remote harnesses and their paths |
@@ -40,7 +40,7 @@
 ## Options
 
 | Option | Use |
-|---|---|
+| --- | --- |
 | `--remote-home <dir>` | Use another home on the remote, for example a scratch directory |
 | `--send-secrets` | Resolve the secrets on this machine and send their values with the request |
 | `--keep-links` | Keep link skills as links. Without it, ade sends their content |

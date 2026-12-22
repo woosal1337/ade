@@ -45,7 +45,7 @@ A profile is a directory. Its `ade.json` file declares the environment. The othe
 ## Top-level fields
 
 | Field | Use |
-|---|---|
+| --- | --- |
 | `version` | Always `1` |
 | `name`, `description` | Labels for people |
 | `harnesses` | The target harnesses. Without it, ade targets the harnesses that it finds in the home |
@@ -66,7 +66,7 @@ Read [the harness support list](harnesses.md) for the files of each harness.
 A root names the folder under which a file or a settings key lives:
 
 | Root | Folder |
-|---|---|
+| --- | --- |
 | A harness name | The home of that harness, for example `~/.claude` or `~/.pi/agent` |
 | `home` | The user home |
 | `cursor-user` | The Cursor IDE user folder |
@@ -74,7 +74,7 @@ A root names the folder under which a file or a settings key lives:
 ## MCP servers
 
 | Field | Use |
-|---|---|
+| --- | --- |
 | `transport` | `stdio` or `http` |
 | `command`, `args`, `env`, `cwd` | The process of a `stdio` server |
 | `url`, `headers` | The endpoint of an `http` server |
@@ -90,7 +90,7 @@ Example of an override: `"overrides": { "codex": { "startup_timeout_sec": 30 } }
 A skill has one of three sources:
 
 | Source | Fields | Result |
-|---|---|---|
+| --- | --- | --- |
 | Path | `path` | A copy of the profile directory in `~/.agents/skills/<name>` |
 | Git | `git`, `ref`, `subdir` | A copy of the locked commit. Run `ade update` to lock a new commit in `ade.lock.json` |
 | Link | `link` | A link to a directory on this machine, for example a checkout that you edit |
@@ -102,7 +102,7 @@ Codex, Cursor, Grok, and Pi read `~/.agents/skills` directly. Claude Code gets a
 A settings key is a harness name, or a root name, a colon, and a JSON or TOML file under that root:
 
 | Key | File |
-|---|---|
+| --- | --- |
 | `claude` | `~/.claude/settings.json` |
 | `codex` | `~/.codex/config.toml` |
 | `cursor` | `~/.cursor/cli-config.json` |
@@ -119,7 +119,7 @@ ade manages each leaf value of a patch as one entry. Objects merge. Arrays and s
 ## Files
 
 | Field | Use |
-|---|---|
+| --- | --- |
 | `root` | A root name |
 | `target` | The path under the root |
 | `source` | The file or folder in the profile. A folder becomes one entry for each file |
@@ -143,7 +143,7 @@ ade manages each leaf value of a patch as one entry. Objects merge. Arrays and s
 ```
 
 | Harness | `install` value | Command |
-|---|---|---|
+| --- | --- | --- |
 | `claude` | `<plugin>@<marketplace>` | `claude plugin install` |
 | `codex` | `<plugin>@<marketplace>` | `codex plugin add` |
 | `grok` | `<plugin>@<marketplace>` | `grok plugin install --trust` |
@@ -166,7 +166,7 @@ A patch is the output of `git diff` in a Git checkout under a root. `ade capture
 ## References in values
 
 | Reference | Value at apply time |
-|---|---|
+| --- | --- |
 | `${secret:NAME}` | The value of the declared secret `NAME` |
 | `${home}` | The target home directory |
 | `$${` | A literal `${` |
@@ -176,7 +176,7 @@ Other `${VARIABLE}` text stays as it is, so harnesses that expand environment va
 ## Secrets
 
 | Source | Fields |
-|---|---|
+| --- | --- |
 | `env` | `name`: the environment variable |
 | `file` | `path`: a file, with `~` or `${home}` |
 | `command` | `argv`: a command that prints the value. ade runs it without a shell, in the home folder. The program is a name on the PATH or an absolute path |

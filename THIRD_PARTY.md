@@ -14,10 +14,10 @@ The site and the README show each logo in one color, as a grid of dots or as a s
 
 ### Simple Icons 16.35.0
 
-License: CC0 1.0 Universal. Source: https://github.com/simple-icons/simple-icons. Simple Icons asks each user to read its disclaimer: https://github.com/simple-icons/simple-icons/blob/develop/DISCLAIMER.md
+License: CC0 1.0 Universal. Source: <https://github.com/simple-icons/simple-icons>. Simple Icons asks each user to read its disclaimer: <https://github.com/simple-icons/simple-icons/blob/develop/DISCLAIMER.md>
 
 | Logo | Slug |
-|---|---|
+| --- | --- |
 | Claude Code | `claudecode` |
 | Cursor | `cursor` |
 | Pi | `pi` |
@@ -34,10 +34,10 @@ License: CC0 1.0 Universal. Source: https://github.com/simple-icons/simple-icons
 
 ### LobeHub Icons 1.95.1
 
-License: MIT. Source: https://github.com/lobehub/lobe-icons
+License: MIT. Source: <https://github.com/lobehub/lobe-icons>
 
 | Logo | Slug |
-|---|---|
+| --- | --- |
 | Codex | `codex` |
 | Grok | `grok` |
 | Gemini CLI | `geminicli` |

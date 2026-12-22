@@ -4,7 +4,7 @@ An ade account gives you a page at `ade.chele.bi/<name>`. You upload your setup 
 
 ## Share your setup
 
-1. Log in on the site with GitHub: https://ade.chele.bi/dashboard
+1. Log in on the site with GitHub: <https://ade.chele.bi/dashboard>
 2. Link the CLI to the same account. ade prints a link and a code. Open the link and confirm the code:
 
    ```bash
@@ -39,7 +39,7 @@ The CLI and the server both refuse a value that looks like a token or a private 
 Each item has a switch on the dashboard. An item is public only when you switch it on.
 
 | Event | Result |
-|---|---|
+| --- | --- |
 | A new item in an upload | Hidden |
 | You switch an item on and select Save changes | Public, at this version |
 | The item changes in a later upload | Hidden again. The dashboard marks it as changed until you switch it on again |
@@ -55,10 +55,10 @@ The page gives the image address with a version value. A change of the name, the
 
 ## The Community page
 
-https://ade.chele.bi/community lists each person with at least one public item. A person with no public item is not on the list. The old address `/people` sends the browser to `/community`.
+<https://ade.chele.bi/community> lists each person with at least one public item. A person with no public item is not on the list. The old address `/people` sends the browser to `/community`.
 
 | Part | Use |
-|---|---|
+| --- | --- |
 | Search bar | Finds a person by page name, display name, GitHub login, skill, MCP server, plugin, or harness. Each word must match. Press `/` to start a search |
 | Harness filter | Shows only the people who share their harness list with that harness |
 | Shares filter | Shows only the people who share skills, MCP servers, or plugins |
@@ -71,7 +71,7 @@ Only a logged-in user can vote. A user cannot vote for their own page. The page 
 ## Apply a shared setup
 
 | Source | Meaning |
-|---|---|
+| --- | --- |
 | `@ege` | The shared items of the page `ade.chele.bi/ege` |
 | `ade.chele.bi/ege` | The same page |
 | `https://ade.chele.bi/ege` | The same page |
@@ -86,7 +86,7 @@ The source needs trust, like a Git source. ade shows what the setup runs and wri
 ## Manage the account
 
 | Task | Where |
-|---|---|
+| --- | --- |
 | Choose the items that others see | Dashboard, the switch of each item, then Save changes. A switch changes a draft only. The draft stays in the browser tab until you save or discard it |
 | See the result before a save | Dashboard, Preview: the Community card and the public page with the draft |
 | See the page as others see it | `ade.chele.bi/<name>`. The owner gets the same view, with a button that opens the dashboard |
@@ -103,7 +103,7 @@ The browser keeps the login cookie for 30 days, and the API renews the WorkOS ac
 ## Settings
 
 | Variable | Default | Use |
-|---|---|---|
+| --- | --- | --- |
 | `ADE_API_URL` | `https://ade-api.chele.bi` | The API for login, push, and `@name` sources |
 | `ADE_SITE_URL` | `https://ade.chele.bi` | The site for page links and `ade.chele.bi/<name>` sources |
 
@@ -114,7 +114,7 @@ The CLI keeps its tokens in `account.json` in the state folder, with mode 600.
 The API answers on `https://ade-api.chele.bi` and on `https://ade.chele.bi/api`.
 
 | Request | Access | Result |
-|---|---|---|
+| --- | --- | --- |
 | `GET /health` | Public | The API version and the login state |
 | `GET /v1/auth/config` | Public | The WorkOS client ID and the device flow URLs |
 | `GET /v1/users/<name>` | Public | The shared items of a page |

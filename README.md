@@ -19,7 +19,7 @@
 ## Why ade
 
 | Problem | What ade does |
-|---|---|
+| --- | --- |
 | Each agent keeps its own config format in its own folder | One profile writes the native format of each agent |
 | A setup drifts between your machines | `ade plan` and `ade status` show each difference before a write |
 | A shared setup is a list of manual steps | `ADE.md` holds the whole setup, and `ade apply <owner>/<repo>` copies it 1:1 |
@@ -32,7 +32,7 @@ ade changes only the entries that the profile declares: one server, one key, one
 ade needs Node.js 22 or later and Git.
 
 | Platform | Command |
-|---|---|
+| --- | --- |
 | macOS and Linux | `curl -fsSL https://raw.githubusercontent.com/woosal1337/ade/main/scripts/install.sh \| sh` |
 | Windows (PowerShell) | `irm https://raw.githubusercontent.com/woosal1337/ade/main/scripts/install.ps1 \| iex` |
 | npm | `npm install -g "$(npm pack github:woosal1337/ade \| tail -1)"` |
@@ -42,7 +42,7 @@ Each command builds a package file from the GitHub source, then installs it. Do 
 To install ade and set up a machine from a shared setup in one step, give the source to the script:
 
 | Platform | Command |
-|---|---|
+| --- | --- |
 | macOS and Linux | `curl -fsSL https://raw.githubusercontent.com/woosal1337/ade/main/scripts/install.sh \| sh -s -- <owner>/<repo>` |
 | Windows (PowerShell) | `$env:ADE_SOURCE = "<owner>/<repo>"; irm https://raw.githubusercontent.com/woosal1337/ade/main/scripts/install.ps1 \| iex` |
 
@@ -122,7 +122,7 @@ Your page at `ade.chele.bi/<name>` shows only the items that you switch on in th
 </picture>
 
 | Harness | Instructions | MCP servers | Skills | Settings | Plugins | Also synced |
-|---|:---:|:---:|:---:|:---:|:---:|---|
+| --- | :---: | :---: | :---: | :---: | :---: | --- |
 | Claude Code | ● | ● | ● | ● | ● | agents, commands, hooks, output styles, local MCP servers |
 | Codex | ● | ● | ● | ● | ● | prompts, rules, agents, hooks |
 | Cursor | | ● | ● | ● | ● | CLI and IDE settings, hooks, agents, commands, rules |
@@ -148,7 +148,7 @@ Each harness keeps its own model. ade syncs that setting with the rest of the se
 </picture>
 
 | Harness | File | Key |
-|---|---|---|
+| --- | --- | --- |
 | Claude Code | `~/.claude/settings.json` | `model` |
 | Codex | `~/.codex/config.toml` | `model` |
 | Cursor | `~/.cursor/cli-config.json` | `model.modelId` |
@@ -177,7 +177,7 @@ Read [the architecture](docs/architecture.md) for the modules and the data flow.
 ## Commands
 
 | Command | Use |
-|---|---|
+| --- | --- |
 | `ade capture`, `ade init` | Make a profile from this machine, or an empty profile |
 | `ade add`, `ade remove`, `ade set`, `ade unset`, `ade list` | Edit and read the profile |
 | `ade plan`, `ade apply`, `ade status` | Compare, apply, and show drift |
@@ -225,7 +225,7 @@ The CLI uses the same engine. Read [the SDK guide](docs/sdk.md).
 ## Documentation
 
 | Document | Content |
-|---|---|
+| --- | --- |
 | [ADE.md standard](docs/ade-md.md) | The shared file format |
 | [Harness support](docs/harnesses.md) | Each file of each harness |
 | [Profile reference](docs/profile.md) | The `ade.json` format |
@@ -257,10 +257,10 @@ python3 tools/quality.py check
 ```
 
 | Path | Content |
-|---|---|
+| --- | --- |
 | `src/` | The engine, the CLI, and the SDK |
 | `test/` | Tests that run in scratch home folders |
-| `site/` | The landing page at https://ade.chele.bi: Next.js, Tailwind CSS, and motion |
+| `site/` | The landing page at <https://ade.chele.bi>: Next.js, Tailwind CSS, and motion |
 | `scripts/` | The install scripts |
 | `tools/build-logo.mjs` | Writes the favicon, the README logo, and the logo strips from `site/app/glyphs.ts` and `site/app/brands.ts` |
 | `examples/` | A sample profile folder and a sample `ADE.md` |

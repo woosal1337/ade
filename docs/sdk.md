@@ -132,7 +132,7 @@ Each remote call returns `{ remote, result }`. `remote` gives the host name, the
 Expected failures throw `AdeError`. Each error has a `code`, a `message`, `details`, and an optional `hint`. Use `isAdeError` to check the type.
 
 | Code | Cause |
-|---|---|
+| --- | --- |
 | `profile-not-found`, `profile-invalid` | The profile file is missing or not valid |
 | `secret-undeclared`, `secret-unresolved` | A secret reference has no source, or its source gave no value |
 | `conflict` | Managed entries changed outside ade. Pass `force: true` to overwrite them |
