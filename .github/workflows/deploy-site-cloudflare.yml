@@ -17,6 +17,7 @@ jobs:
   deploy:
     name: Build and deploy the site Worker
     runs-on: ubuntu-latest
+    environment: cloudflare
     timeout-minutes: 20
     defaults:
       run:
