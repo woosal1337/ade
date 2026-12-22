@@ -1,0 +1,17 @@
+{
+  "$schema": "https://unpkg.com/knip@6.57.0/schema.json",
+  "ignoreExportsUsedInFile": true,
+  "workspaces": {
+    ".": {
+      "entry": ["src/index.ts", "src/remote/agent.ts", "tools/*.mjs", "test/**/*.test.ts"],
+      "project": ["src/**/*.ts", "test/**/*.ts", "tools/**/*.mjs"]
+    },
+    "site": {
+      "entry": ["open-next.config.ts"]
+    },
+    "server": {
+      "entry": ["dev/workos.ts", "test/**/*.test.ts"],
+      "project": ["src/**/*.ts", "test/**/*.ts", "dev/**/*.ts"]
+    }
+  }
+}

@@ -18,3 +18,5 @@ site/next-env.d.ts
 *.pfx
 .npmrc
 credentials.json
+.claude/settings.local.json
+.claude/worktrees/

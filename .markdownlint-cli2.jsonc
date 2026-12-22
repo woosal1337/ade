@@ -1,0 +1,36 @@
+{
+  "config": {
+    "default": true,
+    "MD013": false,
+    "MD024": {
+      "siblings_only": true
+    },
+    "MD033": {
+      "allowed_elements": ["p", "h1", "img", "picture", "source", "a", "br"]
+    },
+    "MD041": false,
+    "MD004": {
+      "style": "dash"
+    },
+    "MD046": {
+      "style": "fenced"
+    },
+    "MD048": {
+      "style": "backtick"
+    }
+  },
+  "globs": ["**/*.md"],
+  "ignores": [
+    ".agents/**",
+    ".claude/**",
+    "openspec/changes/**",
+    "openspec/specs/**",
+    "node_modules/**",
+    "vendor/**",
+    "third_party/**",
+    "build/**",
+    "dist/**",
+    "examples/single-file/ADE.md"
+  ],
+  "gitignore": true
+}

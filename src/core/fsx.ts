@@ -224,18 +224,6 @@ export async function copyExact(source: string, destination: string): Promise<vo
   await fs.cp(source, destination, { recursive: true, verbatimSymlinks: true });
 }
 
-export async function installTree(source: string, target: string): Promise<void> {
-  await ensureDir(path.dirname(target));
-  const temp = tempSibling(target);
-  try {
-    await copyTree(source, temp);
-    await fs.rename(temp, target);
-  } catch (error) {
-    await fs.rm(temp, { recursive: true, force: true });
-    throw error;
-  }
-}
-
 export async function createLink(
   target: string,
   link: string,
@@ -293,14 +281,6 @@ export function safeJoin(root: string, relative: string, label: string): string 
     throw new AdeError("path-outside-root", `The path must stay inside ${label}: ${relative}.`);
   }
   return full;
-}
-
-export async function samePath(left: string, right: string): Promise<boolean> {
-  try {
-    return (await fs.realpath(left)) === (await fs.realpath(right));
-  } catch {
-    return path.resolve(left) === path.resolve(right);
-  }
 }
 
 export async function readFileIfExists(file: string): Promise<Buffer | undefined> {

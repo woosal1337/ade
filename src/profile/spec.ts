@@ -187,13 +187,3 @@ export function parseProfileSpec(input: string, context: SpecContext): ProfileSp
   }
   return { kind: "local", dir: local, display: local, canonical: local };
 }
-
-export function specKey(spec: ProfileSpec): string {
-  if (spec.kind === "local") {
-    return spec.dir;
-  }
-  if (spec.kind === "web") {
-    return spec.canonical;
-  }
-  return `${spec.url}#${spec.ref ?? "HEAD"}#${spec.subdir ?? ""}`;
-}

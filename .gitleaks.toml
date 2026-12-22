@@ -1,0 +1,42 @@
+title = "foundation"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "private-email"
+description = "Email address. Personal and work addresses stay out of the repository."
+regex = '''[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}'''
+[[rules.allowlists]]
+regexes = ['''noreply''', '''@(?:[A-Za-z0-9-]+\.)*example\.(?:com|org|net)$''', '''\.example$''', '''^git@''', '''^ege@chele\.bi$''', '''@\dx\.[a-z]+$''']
+[[rules.allowlists]]
+paths = ['''(?:^|/)tools/tests/''', '''(?:^|/)tools/check-commits\.py$''', '''(?:^|/)openspec/''']
+
+[[rules]]
+id = "private-ip-address"
+description = "IP address. Server and network addresses stay out of the repository."
+regex = '''\b(?:25[0-5]|2[0-4]\d|1?\d?\d)(?:\.(?:25[0-5]|2[0-4]\d|1?\d?\d)){3}\b'''
+[[rules.allowlists]]
+regexes = ['''^(?:127\.0\.0\.1|0\.0\.0\.0|255\.255\.255\.\d+|1\.1\.1\.1|8\.8\.8\.8)$''', '''^(?:192\.0\.2|198\.51\.100|203\.0\.113)\.\d+$''']
+[[rules.allowlists]]
+regexTarget = "line"
+regexes = ['''(?i)version|chrome/|edg/|safari/|firefox/|applewebkit/|\bd="|\boid\b''']
+
+[[rules]]
+id = "private-home-path"
+description = "Home directory path. It names a person or a machine."
+regex = '''(?:/Users|/home)/([A-Za-z0-9._-]+)/'''
+[[rules.allowlists]]
+regexes = ['''^(?:runner|node|app|user|username|ubuntu|vscode|Shared)$''']
+
+[[rules]]
+id = "agent-attribution"
+description = "AI agent attribution. No agent is named as an author or a tool of the work."
+regex = '''(?i)(?:co-authored-by:\s*(?:claude|codex|cursor|copilot|devin|gemini|aider|chatgpt|jules)|(?:generated|created|written|built|made)\s+(?:with|by|using)\s+\[?(?:claude|codex|cursor agent|copilot|devin|gemini|aider|chatgpt|jules)\b)|🤖'''
+[[rules.allowlists]]
+paths = ['''(?:^|/)tools/tests/''', '''(?:^|/)tools/check-commits\.py$''', '''(?:^|/)openspec/''', '''(?:^|/)\.gitleaks\.toml$''']
+
+[[allowlists]]
+description = "Lockfiles hold versions and hashes. The secret rules still scan them."
+targetRules = ["private-email", "private-ip-address", "private-home-path", "agent-attribution"]
+paths = ['''(?:^|/)(?:[^/]+\.lock|package-lock\.json|pnpm-lock\.yaml|go\.sum|Package\.resolved)$''']

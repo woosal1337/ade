@@ -5,7 +5,7 @@ ade supports 10 harnesses. Run `ade harnesses` to show their paths on a machine.
 ## Claude Code
 
 | Item | Location | How ade syncs it |
-|---|---|---|
+| --- | --- | --- |
 | Instructions | `~/.claude/CLAUDE.md` | Link or copy of the shared `AGENTS.md` |
 | MCP servers | `mcpServers` in `~/.claude.json` | One entry for each server |
 | Local-scope MCP servers | `projects.<path>.mcpServers` in `~/.claude.json` | The settings key `home:.claude.json` |
@@ -19,7 +19,7 @@ ade supports 10 harnesses. Run `ade harnesses` to show their paths on a machine.
 ## Codex
 
 | Item | Location | How ade syncs it |
-|---|---|---|
+| --- | --- | --- |
 | Instructions | `~/.codex/AGENTS.md` | Link or copy |
 | MCP servers | `[mcp_servers.<name>]` in `~/.codex/config.toml` | One entry for each server |
 | Skills | Codex reads `~/.agents/skills` | The shared copy |
@@ -31,7 +31,7 @@ ade supports 10 harnesses. Run `ade harnesses` to show their paths on a machine.
 ## Cursor
 
 | Item | Location | How ade syncs it |
-|---|---|---|
+| --- | --- | --- |
 | Instructions | User rules live in the Cursor account | Not synced, because no file exists |
 | MCP servers | `mcpServers` in `~/.cursor/mcp.json` | One entry for each server |
 | Skills | Cursor reads `~/.agents/skills` | The shared copy |
@@ -44,7 +44,7 @@ ade supports 10 harnesses. Run `ade harnesses` to show their paths on a machine.
 ## Grok
 
 | Item | Location | How ade syncs it |
-|---|---|---|
+| --- | --- | --- |
 | Instructions | `~/.grok/AGENTS.md` | Link or copy |
 | MCP servers | `[mcp_servers.<name>]` in `~/.grok/config.toml` | One entry for each server |
 | Skills | Grok reads `~/.agents/skills` | The shared copy |
@@ -56,7 +56,7 @@ ade supports 10 harnesses. Run `ade harnesses` to show their paths on a machine.
 ## Pi
 
 | Item | Location | How ade syncs it |
-|---|---|---|
+| --- | --- | --- |
 | Instructions | `~/.pi/agent/AGENTS.md` | Link or copy |
 | MCP servers | `mcpServers` in `~/.pi/agent/mcp.json` | One entry for each server |
 | Skills | Pi reads `~/.agents/skills` | The shared copy |
@@ -70,7 +70,7 @@ ade supports 10 harnesses. Run `ade harnesses` to show their paths on a machine.
 ## Gemini CLI
 
 | Item | Location | How ade syncs it |
-|---|---|---|
+| --- | --- | --- |
 | Instructions | `~/.gemini/GEMINI.md` | Link or copy |
 | MCP servers | `mcpServers` in `~/.gemini/settings.json`, with `httpUrl` | One entry for each server |
 | Skills | Gemini CLI reads `~/.agents/skills` | The shared copy |
@@ -82,7 +82,7 @@ ade supports 10 harnesses. Run `ade harnesses` to show their paths on a machine.
 ## OpenCode
 
 | Item | Location | How ade syncs it |
-|---|---|---|
+| --- | --- | --- |
 | Instructions | `~/.config/opencode/AGENTS.md` | Link or copy |
 | MCP servers | `mcp` in `~/.config/opencode/opencode.json`, with `local` and `remote` types | One entry for each server |
 | Skills | OpenCode reads `~/.agents/skills` | The shared copy |
@@ -92,7 +92,7 @@ ade supports 10 harnesses. Run `ade harnesses` to show their paths on a machine.
 ## Zed
 
 | Item | Location | How ade syncs it |
-|---|---|---|
+| --- | --- | --- |
 | MCP servers | `context_servers` in the Zed `settings.json` | One entry for each server |
 | Settings | The Zed `settings.json`, which can hold comments | Each key |
 | Key map, tasks, snippets, themes | `keymap.json`, `tasks.json`, `snippets/`, `themes/` | Files |
@@ -101,7 +101,7 @@ ade supports 10 harnesses. Run `ade harnesses` to show their paths on a machine.
 ## Claude Desktop
 
 | Item | Location | How ade syncs it |
-|---|---|---|
+| --- | --- | --- |
 | MCP servers | `mcpServers` in `claude_desktop_config.json` | Stdio servers only. ade skips HTTP servers with a warning |
 | Settings | `claude_desktop_config.json` | Each key |
 | Desktop extensions | `Claude Extensions/`, `Claude Extensions Settings/`, `extensions-installations.json` | Files |
@@ -109,7 +109,7 @@ ade supports 10 harnesses. Run `ade harnesses` to show their paths on a machine.
 ## Antigravity
 
 | Item | Location | How ade syncs it |
-|---|---|---|
+| --- | --- | --- |
 | Instructions | `~/.gemini/GEMINI.md`, shared with Gemini CLI | Link or copy, one time for both |
 | MCP servers | `mcpServers` in `~/.gemini/config/mcp_config.json`, with `serverUrl` and `disabled` | One entry for each server |
 | Skills | `~/.gemini/config/skills/<name>` | Link or copy |
@@ -119,7 +119,7 @@ ade supports 10 harnesses. Run `ade harnesses` to show their paths on a machine.
 ## App folders
 
 | App | macOS | Windows | Linux |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Cursor IDE (`cursor-user`) | `~/Library/Application Support/Cursor/User` | `%APPDATA%\Cursor\User` | `~/.config/Cursor/User` |
 | Claude Desktop | `~/Library/Application Support/Claude` | `%APPDATA%\Claude` | `~/.config/Claude` |
 | Zed | `~/.config/zed` | `%APPDATA%\Zed` | `~/.config/zed` |

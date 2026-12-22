@@ -5,7 +5,7 @@ ade reads a profile, builds the desired state for each harness, and compares it 
 ## Modules and boundaries
 
 | Module | Responsibility |
-|---|---|
+| --- | --- |
 | `src/core/context.ts` | The target home, environment, platform, state directory, and cache directory. The only reader of the real home |
 | `src/core/doc.ts`, `merge.ts` | JSON and TOML documents, key paths, and JSON merge patches |
 | `src/core/fsx.ts` | Path inspection, tree hashes, atomic writes, links, copies, and path guards |
@@ -54,7 +54,7 @@ Apply runs the steps in this order: plugin commands, paths, documents, then patc
 ## Storage
 
 | Location | Content |
-|---|---|
+| --- | --- |
 | The profile directory | `ade.json`, `ade.lock.json`, `ade.schema.json`, `AGENTS.md`, `skills/`, and `files/` |
 | `~/.agents/` | The shared store: `AGENTS.md` and `skills/<name>` |
 | The state directory | `state.json`, `trust.json`, `sources.json`, `settings.json`, the `lock` file, and `applies/<id>/` with `record.json` and backups |
@@ -70,6 +70,6 @@ The accounts API in `server/` runs on Igris in Coolify, with PostgreSQL. It serv
 
 ## Decisions
 
-Read [the foundation decision](decisions/0001-project-foundation.md), [the ownership decision](decisions/0002-entry-ownership.md), [the remote decision](decisions/0003-remote-agent.md), [the sources decision](decisions/0004-git-sources-and-trust.md), [the coverage decision](decisions/0005-full-coverage.md), [the ADE.md decision](decisions/0006-ade-md.md), [the site decision](decisions/0007-landing-page.md), [the logo decision](decisions/0008-brand-logos.md), [the trust decision](decisions/0009-trust-by-entry-hash.md), [the hosting decision](decisions/0010-site-hosting.md), [the accounts decision](decisions/0011-accounts-and-public-pages.md), and [the stack research](../research/stack.md).
+Read [the foundation decision](decisions/0001-project-foundation.md), [the ownership decision](decisions/0002-entry-ownership.md), [the remote decision](decisions/0003-remote-agent.md), [the sources decision](decisions/0004-git-sources-and-trust.md), [the coverage decision](decisions/0005-full-coverage.md), [the ADE.md decision](decisions/0006-ade-md.md), [the site decision](decisions/0007-landing-page.md), [the logo decision](decisions/0008-brand-logos.md), [the trust decision](decisions/0009-trust-by-entry-hash.md), [the hosting decision](decisions/0010-site-hosting.md), [the accounts decision](decisions/0011-accounts-and-public-pages.md), [the workflow decision](decisions/0012-shared-agent-workflow.md), and [the stack research](../research/stack.md).
 Add a decision record when a choice changes a boundary or creates a lasting tradeoff.
 Keep operational steps in [the runbook](runbook.md).

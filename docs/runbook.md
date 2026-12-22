@@ -119,7 +119,7 @@ node src/cli.ts apply --profile <profile-dir> --home /tmp/ade-home --yes
 
 ## Deploy the site
 
-Vercel deploys the `site` folder to https://ade.chele.bi on each push to `main`.
+Vercel deploys the `site` folder to <https://ade.chele.bi> on each push to `main`.
 
 1. Push the commit to `main`.
 2. Open the Vercel project `ade`. Make sure that the new deployment shows Ready.
@@ -169,9 +169,9 @@ ade uses the Production environment of the WorkOS project `ade`. Production acce
 
 GitHub has no API for this image. Do these steps after a change to the social card:
 
-1. Open https://github.com/woosal1337/ade/settings.
+1. Open <https://github.com/woosal1337/ade/settings>.
 2. In Social preview, select Edit, then Upload an image.
-3. Select the file from https://ade.chele.bi/social-preview.png.
+3. Select the file from <https://ade.chele.bi/social-preview.png>.
 
 ## Undo an apply
 

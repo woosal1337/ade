@@ -6,7 +6,7 @@ import ts from "typescript-api";
 import { CST, Lexer } from "yaml";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const skipped = new Set(["package-lock.json"]);
+const skipped = new Set(["package-lock.json", ".gitkeep", ".openspec-target"]);
 const scriptExtensions = new Set([".ts", ".tsx", ".mts", ".cts", ".js", ".jsx", ".mjs", ".cjs"]);
 const binaryExtensions = new Set([".woff2", ".ttf", ".png", ".ico", ".jpg", ".webp"]);
 const thirdPartyTexts = /^site\/public\/fonts\/OFL-[A-Za-z]+\.txt$/;
@@ -15,6 +15,8 @@ const lineRuleNames = new Set([
   ".gitattributes",
   ".editorconfig",
   ".dockerignore",
+  ".gitleaks.toml",
+  ".gitleaksignore",
   "Dockerfile",
 ]);
 const errors = [];
@@ -26,7 +28,7 @@ function authoredFiles() {
     { cwd: root, encoding: "utf8" },
   );
   return [...new Set(output.split("\0").filter(Boolean))]
-    .filter((file) => fs.existsSync(path.join(root, file)))
+    .filter((file) => fs.lstatSync(path.join(root, file), { throwIfNoEntry: false })?.isFile())
     .sort();
 }
 
@@ -144,7 +146,7 @@ for (const file of authoredFiles()) {
   const text = fs.readFileSync(path.join(root, file), "utf8");
   if (scriptExtensions.has(extension)) {
     checkScript(file, text);
-  } else if (extension === ".json") {
+  } else if (extension === ".json" || extension === ".jsonc") {
     checkJson(file, text);
   } else if (extension === ".yml" || extension === ".yaml") {
     checkYaml(file, text);

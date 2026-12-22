@@ -19,7 +19,7 @@ A small public ade profile: global rules, one skill, and one documentation MCP s
 ## Contents
 
 | Item | Value |
-|---|---|
+| --- | --- |
 | Harnesses | the installed harnesses |
 | Instructions | AGENTS.md |
 | MCP servers | context7 |

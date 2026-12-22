@@ -39,7 +39,7 @@ To edit a setup before you apply it, import it first. `ade import woosal1337/ade
 ## Source forms
 
 | Form | Example | Meaning |
-|---|---|---|
+| --- | --- | --- |
 | Local folder | `./team`, `~/agents`, `/srv/agents` | The `ade.json` in the folder, or its `ADE.md` when it has no `ade.json` |
 | Local ADE.md | `./ADE.md`, `~/Downloads/ADE.md` | The file itself |
 | GitHub shorthand | `acme/agents` | `https://github.com/acme/agents.git` at its default branch |
@@ -69,7 +69,7 @@ A shared profile must carry its files. ade refuses a shared profile that links t
 Before trust, `plan`, `status`, and `doctor` do not resolve the secrets of the source. They never run a secret command, never read a secret file, and never read the Keychain for that source.
 
 | Command | Use |
-|---|---|
+| --- | --- |
 | `ade trust` | List the trusted sources |
 | `ade trust <source>` | Show the summary and trust the source |
 | `ade trust <source> --remove` | Remove the trust |

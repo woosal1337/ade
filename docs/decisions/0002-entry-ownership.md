@@ -14,7 +14,7 @@ Harness configuration files hold more than the user's setup. `~/.claude.json` ho
 2. The state file records one content hash for each entry that ade applied. The plan compares the desired value, the current value, and the recorded hash:
 
    | Current equals desired | Current equals recorded | Result |
-   |---|---|---|
+   | --- | --- | --- |
    | Yes | Any | In sync. A missing record becomes a new record |
    | No | Yes, or no record | Create, update, or delete |
    | No | No | Drift. Apply stops until `--force` |

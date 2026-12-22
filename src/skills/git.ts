@@ -11,11 +11,11 @@ import {
   statOrUndefined,
   tempSibling,
 } from "../core/fsx.ts";
-import { FULL_COMMIT, isGitRef, isGitUrl, isSharedGitUrl } from "../core/git-input.ts";
+import { FULL_COMMIT, isGitRef, isGitUrl } from "../core/git-input.ts";
 import { sha256 } from "../core/hash.ts";
 import { type CommandResult, type CommandRunner, runCommand } from "../secrets/resolve.ts";
 
-export { FULL_COMMIT, isGitRef, isGitUrl, isSharedGitUrl };
+export { FULL_COMMIT, isGitRef, isGitUrl };
 
 function checkGitInput(url: string, ref: string): void {
   if (!isGitUrl(url)) {

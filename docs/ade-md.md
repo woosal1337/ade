@@ -41,7 +41,7 @@ Run `ade share` again after each change to the profile. Do not edit the file blo
 An ADE.md has three parts, in this order:
 
 | Part | Content | Owner |
-|---|---|---|
+| --- | --- | --- |
 | Front matter | Machine metadata between two `---` lines | ade |
 | Human sections | The use steps, the trust summary, the secrets, and the contents | ade. A person can read them |
 | File blocks | Every file of the profile, one fenced block each, under `## Files` | ade |
@@ -66,7 +66,7 @@ digest: "sha256:4f1c..."
 ```
 
 | Field | Required | Meaning |
-|---|---|---|
+| --- | --- | --- |
 | `ade` | Yes | The format version. Version 1 is this document |
 | `name`, `description` | No | Labels for people |
 | `generator` | No | The ade version that wrote the file |
@@ -95,7 +95,7 @@ description: Review a change before a merge.
 ````
 
 | Attribute | Required | Meaning |
-|---|---|---|
+| --- | --- | --- |
 | `path` | Yes | The relative path in the profile, with `/` separators |
 | `sha256` | Yes | The SHA-256 hash of the file bytes, in lowercase hex |
 | `encoding` | No | `utf8` or `base64`. The default is `utf8` |
@@ -132,7 +132,7 @@ The digest is the SHA-256 hash of one line for each file block, sorted by path:
 Every command that reads a profile accepts an ADE.md:
 
 | Source | Example |
-|---|---|
+| --- | --- |
 | A local file | `./ADE.md`, `~/Downloads/ADE.md` |
 | A folder with an ADE.md and no `ade.json` | `./team` |
 | A Git repository with an ADE.md at its root | `acme/agents` |
@@ -145,7 +145,7 @@ A folder with both files uses `ade.json`. A Git source and a local `ADE.md` file
 The ade repository has two scripts that install ade and then run `ade plan` and `ade apply` for a source:
 
 | Platform | Command |
-|---|---|
+| --- | --- |
 | macOS and Linux | `curl -fsSL https://raw.githubusercontent.com/woosal1337/ade/main/scripts/install.sh \| sh -s -- <owner>/<repo>` |
 | Windows | `$env:ADE_SOURCE = "<owner>/<repo>"; irm https://raw.githubusercontent.com/woosal1337/ade/main/scripts/install.ps1 \| iex` |
 
